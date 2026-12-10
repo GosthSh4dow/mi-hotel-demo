@@ -1,0 +1,8 @@
+# Producción/demo en VPS: usa la imagen publicada por GitHub Actions.
+# Despliegue: docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+#             docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  demo:
+    image: ghcr.io/${IMAGE_OWNER:-tu-usuario}/mi-hotel-demo:latest
+    build:
+      image: ghcr.io/${IMAGE_OWNER:-tu-usuario}/mi-hotel-demo:latest

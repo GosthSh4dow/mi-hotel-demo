@@ -1,0 +1,24 @@
+# Uso local: docker compose up --build
+# Demo en http://localhost:8080 (admin / hotel123 · recepcion / hotel123)
+services:
+  demo:
+    build: .
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      DB_CONNECTION: ${DB_CONNECTION:-sqlite}
+      DB_DATABASE: ${DB_DATABASE:-database/database.sqlite}
+      DEMO_BLOQUEAR_ELIMINAR: ${DEMO_BLOQUEAR_ELIMINAR:-true}
+      DEMO_SEED: ${DEMO_SEED:-true}
+    volumes:
+      - sqlite-data:/var/www/html/database
+      - storage-data:/var/www/html/storage
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+  storage-data:
