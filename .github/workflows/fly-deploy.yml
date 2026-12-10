@@ -1,0 +1,29 @@
+name: Demo en Fly.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, mbstring, gd, zip, bcmath, intl
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction
+      - run: php artisan test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only --app mi-hotel-demo
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

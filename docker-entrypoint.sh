@@ -24,7 +24,7 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
   esac
   mkdir -p "$(dirname "$SQLITE_PATH")"
   [ -f "$SQLITE_PATH" ] || touch "$SQLITE_PATH"
-  chown -R www-data:www-data database
+  chown -R www-data:www-data "$(dirname "$SQLITE_PATH")" database
 fi
 
 # 4) Migraciones siempre (seguro con --force).

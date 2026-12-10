@@ -1,0 +1,47 @@
+# Fly.io — demo público de Mi Hotel (https://mi-hotel-demo.fly.dev).
+# Si el nombre ya está ocupado, cámbialo aquí y en .github/workflows/fly-deploy.yml
+# y en DESPLIEGUE-FLY.md.
+app = 'mi-hotel-demo'
+primary_region = 'gru'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  APP_ENV = 'production'
+  APP_DEBUG = 'false'
+  LOG_LEVEL = 'warning'
+  APP_URL = 'https://mi-hotel-demo.fly.dev'
+  DB_CONNECTION = 'sqlite'
+  DB_DATABASE = '/data/database.sqlite'
+  DEMO_MARCA = 'Mi Hotel · Demo'
+  DEMO_WHATSAPP = '59163668487'
+  DEMO_BLOQUEAR_ELIMINAR = 'true'
+  DEMO_SEED = 'true'
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = 'suspend'
+  auto_start_machines = true
+  min_machines_running = 0
+  [http_service.concurrency]
+    type = 'connections'
+    hard_limit = 50
+    soft_limit = 30
+  [[http_service.checks]]
+    grace_period = '30s'
+    interval = '30s'
+    method = 'GET'
+    path = '/up'
+    protocol = 'http'
+    timeout = '10s'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
+
+# Persistencia SQLite (el entrypoint migra y siembra solo al inicio).
+[[mounts]]
+  source = 'demo_data'
+  destination = '/data'
